@@ -29,10 +29,24 @@ screen.onkeypress(paddle_right.move_up, key="Up")
 screen.onkeypress(paddle_right.move_down, key="Down")
 screen.onkeypress(paddle_left.move_up, key="w")
 screen.onkeypress(paddle_left.move_down, key="s")
+ball.new_direction()
 
 while True:
     screen.update()
-    time.sleep(0.016)
+    time.sleep(ball.speed)
+    ball.bounce()
+
+    if ball.distance(paddle_right) < 50 and ball.xcor() > right_paddle:
+        ball.backwards()
+    if ball.distance(paddle_left) < 50 and ball.xcor() < left_paddle:
+        ball.backwards()
+
+    if ball.xcor() > 380:
+        score.update_score(paddle_left)
+        ball.reset_ball()
+    if ball.xcor() < -380:
+        score.update_score(paddle_right)
+        ball.reset_ball()
 
 screen.exitonclick()
 

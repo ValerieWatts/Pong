@@ -32,10 +32,11 @@ class Scoreboard(Turtle):
         self.write(f"{self.l_score}   {self.r_score}", font=("Minecraft", 70, "normal"), align="center")
 
     def update_score(self, paddle):
-        if paddle.xcor == -350:
+        winner = paddle.xcor()
+        if winner == -350:
             self.l_score += 1
         else:
             self.r_score += 1
 
         self.clear()
-        self.write(f"{self.l_score}   {self.r_score}", font=("Minecraft", 70, "normal"), align="center")
+        self.print_score()
